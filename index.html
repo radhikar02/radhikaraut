@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radhika Raut | Data Analyst & BI Developer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 1.75rem;
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .metric-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .card-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-meta {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card a.inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 1rem;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .hero {
+        padding: 4rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">Radhika Raut</a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">Data Analyst &bull; Power BI &bull; SQL &bull; DAX</span>
+      <h1>Radhika Raut</h1>
+      <div class="hero-sub">Business Intelligence &bull; Data Modeling &bull; Quality Assurance &bull; Nagpur, India</div>
+      <p>
+        Data Analyst with hands-on experience in Power BI, SQL, DAX, Power Query, and Excel.
+        Skilled in star schema data modeling, interactive dashboard development, KPI analysis,
+        and turning raw multi-source datasets into clear business insights. Co-author of an
+        IEEE Xplore publication, with a second IEEE conference paper pending publication.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="https://github.com/radhikar02" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <a href="mailto:radhikarraut02@gmail.com" class="btn btn-outline">Email Me</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-value">595+</div>
+          <div class="metric-label">Retail locations modeled across 3 countries</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">6 Sources</div>
+          <div class="metric-label">ERP, HRMS, POS &amp; Excel unified in Star Schema</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">&lt; 5 sec</div>
+          <div class="metric-label">Dashboard load time on Power BI Service</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">2 Papers</div>
+          <div class="metric-label">IEEE authored &amp; peer-reviewed research</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Professional Experience</h2>
+      <div class="stack">
+        <div class="card">
+          <div class="card-header">
+            <h3>Tester Intern</h3>
+            <span class="card-date">Oct 2026 &ndash; Present</span>
+          </div>
+          <div class="card-meta">WebArtifacts Pvt. Ltd.</div>
+          <ul>
+            <li>Perform functional testing of the Community module, a sub-module of the main product, ahead of launch.</li>
+            <li>Verify that features and workflows work as intended and report issues to support a stable, high-quality release.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Junior Data Analyst</h3>
+            <span class="card-date">Jun 2025 &ndash; Apr 2026</span>
+          </div>
+          <div class="card-meta">TedNile Solutions, Nagpur</div>
+          <ul>
+            <li>Built Power BI dashboards and SQL queries to analyze campaign performance and visualize key marketing metrics.</li>
+            <li>Analyzed campaign datasets using SEO, SEM, PPC, CTR, CPC, and conversion-rate metrics to identify performance trends.</li>
+            <li>Supported data-driven decisions by presenting findings and actionable insights from campaign data.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Power BI Intern</h3>
+            <span class="card-date">Nov 2024 &ndash; May 2025</span>
+          </div>
+          <div class="card-meta">MaSyCoDa Solutions Pvt. Ltd., Nagpur</div>
+          <ul>
+            <li>Built an interactive Power BI dashboard for a multinational retail chain (USA, Canada, Australia) covering 595+ store locations, helping the planning team move from static weekly reports to live data views.</li>
+            <li>Integrated 6 data sources (ERP, HRMS, POS, Excel) into a star schema using Power Query and Azure SQL, with Row-Level Security (RLS).</li>
+            <li>Developed 10+ DAX measures for KPI tracking and implemented drill-through navigation (Region &rarr; District &rarr; Location) with automated daily data refresh.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Enterprise Resource Management Analytics</h3>
+          <div class="card-meta">Power BI &bull; DAX &bull; Power Query &bull; Azure SQL &bull; Excel</div>
+          <ul>
+            <li>Designed real-time dashboards for 595+ retail locations across 3 countries, unifying transactions, HR, and events data in a single star schema with automated store-opening alerts and change tracking.</li>
+            <li>Deployed through Power BI Service with Azure AD authentication, achieving page load times under 5 seconds.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Digital Marketing Campaign Performance Dashboard</h3>
+          <div class="card-meta">SQL Server &bull; Power BI &bull; Power Query &bull; DAX</div>
+          <ul>
+            <li>Built an end-to-end BI solution by importing, cleaning, transforming, and modeling digital marketing campaign data.</li>
+            <li>Developed interactive dashboards and DAX-based KPI reports covering marketing performance, ROI, conversions, and channel effectiveness.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Novel Radome Design for Horn Antenna Using Metamaterial</h3>
+          <div class="card-meta">CST Studio Suite &bull; RF Simulation &amp; Prototyping</div>
+          <ul>
+            <li>Simulated parabolic, spherical, and elliptical metamaterial radome designs at 4&ndash;5 GHz; the elliptical design achieved the best S-parameter at -0.15 dB.</li>
+            <li>Fabricated a physical prototype using PTFE and mica and confirmed strong agreement between simulated and measured results.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-categories">
+        <div class="skill-group">
+          <h3>BI &amp; Visualization</h3>
+          <div class="pill-wrap">
+            <span class="skill-pill">Power BI</span>
+            <span class="skill-pill">Power Query</span>
+            <span class="skill-pill">DAX</span>
+            <span class="skill-pill">KPI Dashboards</span>
+            <span class="skill-pill">Drill-Through Navigation</span>
+            <span class="skill-pill">Row-Level Security (RLS)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Data &amp; Databases</h3>
+          <div class="pill-wrap">
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Azure SQL</span>
+            <span class="skill-pill">SQL Server</span>
+            <span class="skill-pill">Excel (Pivot Tables, XLOOKUP)</span>
+            <span class="skill-pill">ETL</span>
+            <span class="skill-pill">Star Schema Modeling</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Analytics &amp; QA</h3>
+          <div class="pill-wrap">
+            <span class="skill-pill">Data Cleaning</span>
+            <span class="skill-pill">Google Analytics</span>
+            <span class="skill-pill">Campaign Performance Analysis</span>
+            <span class="skill-pill">Functional Testing</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Cloud &amp; Platforms</h3>
+          <div class="pill-wrap">
+            <span class="skill-pill">Power BI Service</span>
+            <span class="skill-pill">Microsoft 365</span>
+            <span class="skill-pill">AWS Cloud Practitioner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications &amp; Certifications</h2>
+      <div class="stack" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-header">
+            <h3>Novel Design of Radome for Horn Antenna Using Metamaterial</h3>
+            <span class="card-date">Jul 2026</span>
+          </div>
+          <div class="card-meta">IEEE KALINGACONF 2026, Raipur &bull; IEEE Xplore (Publication Pending)</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>A Comparative Design Analysis of Different Radome Shapes for Horn Antenna</h3>
+            <span class="card-date">Dec 2024 (Published Mar 2025)</span>
+          </div>
+          <div class="card-meta">IEEE CCIS 2024, Mathura &bull; IEEE Xplore</div>
+          <p>
+            DOI: <a class="inline-link" href="https://doi.org/10.1109/CCIS63231.2024.10932017" target="_blank" rel="noopener">10.1109/CCIS63231.2024.10932017</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 0.75rem;">Certifications</h3>
+        <ul>
+          <li><strong>AWS Cloud Practitioner Essentials</strong> &mdash; Amazon Web Services</li>
+          <li><strong>Introduction to Cloud Computing</strong> &mdash; Microsoft Learn Student Ambassador</li>
+          <li><strong>IoT-Based Project Development Using ESP32, AR/VR, and NS2</strong></li>
+          <li><strong>Artificial Intelligence &amp; Machine Learning (AI-ML) Workshop</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <div class="card-header">
+          <h3>B.Tech, Electronics Engineering</h3>
+          <span class="card-date">2021 &ndash; 2025</span>
+        </div>
+        <div class="card-meta">G. H. Raisoni College of Engineering, Nagpur (RTMNU) &bull; CGPA: 7.75 / 10</div>
+        <p>Graduated with first-division academic standing and peer-reviewed IEEE research publications.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <p style="color: var(--muted); margin-bottom: 1.5rem;">
+        Nagpur, Maharashtra, India &bull; +91 9309198633 &bull; radhikarraut02@gmail.com
+      </p>
+      <div class="btn-group">
+        <a href="mailto:radhikarraut02@gmail.com" class="btn btn-primary">Send an Email</a>
+        <a href="https://github.com/radhikar02" target="_blank" rel="noopener" class="btn btn-outline">View GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Radhika Raut &bull; Nagpur, Maharashtra, India
+  </footer>
+
+</body>
+</html>
